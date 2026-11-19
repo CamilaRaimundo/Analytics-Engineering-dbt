@@ -126,12 +126,6 @@ uv run pytest p4-analytics-engineering-dbt
 - O projeto roda no DuckDB. A troca para PostgreSQL é de profile, mas
   `dim_datas` usa `generate_series` com `unnest`, que precisaria de ajuste.
 
-## Uso de IA
-
-Este projeto foi estruturado com apoio de ferramentas de IA generativa.
-Modelagem, regras de negócio, revisão do código e conclusões foram revisadas e
-validadas por Camila Pereira Raimundo.
-
 ## Autora
 
 Camila Pereira Raimundo. [LinkedIn](https://www.linkedin.com/in/camila-pereira-raimundo)
