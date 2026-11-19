@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: mart_receita_mensal
+    description: Receita dos pedidos entregues por mês, com variação mensal.
+    columns:
+      - name: ano_mes
+        data_tests: [unique, not_null]
+      - name: receita
+        data_tests: [not_null, nao_negativo]
+
+  - name: mart_recompra
+    description: Taxa de recompra calculada pela pessoa (customer_unique_id).
+    columns:
+      - name: taxa_de_recompra_pct
+        data_tests: [not_null]
+
+# Teste unitário do dbt: confere a lógica do LAG com três meses montados à
+# mão, sem depender da base. Se alguém trocar a ordenação da janela, a
+# variação sai do mês errado e este teste falha.
+unit_tests:
+  - name: variacao_mensal_usa_o_mes_anterior
+    model: mart_receita_mensal
+    given:
+      - input: ref('fct_pedidos')
+        rows:
+          - {pedido_id: a, pessoa_id: p1, entregue: true, data_da_compra: 2018-01-10, valor_total: 100}
+          - {pedido_id: b, pessoa_id: p2, entregue: true, data_da_compra: 2018-02-10, valor_total: 150}
+          - {pedido_id: c, pessoa_id: p2, entregue: false, data_da_compra: 2018-02-11, valor_total: 999}
+          - {pedido_id: d, pessoa_id: p3, entregue: true, data_da_compra: 2018-03-10, valor_total: 120}
+    expect:
+      rows:
+        - {ano_mes: 2018-01, pedidos_entregues: 1, receita: 100, receita_mes_anterior: null, variacao_sobre_mes_anterior: null}
+        - {ano_mes: 2018-02, pedidos_entregues: 1, receita: 150, receita_mes_anterior: 100, variacao_sobre_mes_anterior: 0.5}
+        - {ano_mes: 2018-03, pedidos_entregues: 1, receita: 120, receita_mes_anterior: 150, variacao_sobre_mes_anterior: -0.2}
+
+exposures:
+  - name: painel_comercial
+    type: dashboard
+    maturity: high
+    description: >
+      Painel comercial no Power BI que lê os marts. Se um modelo listado aqui
+      quebrar, o dbt sabe qual painel é afetado.
+    owner:
+      name: Camila Pereira Raimundo
+    depends_on:
+      - ref('fct_pedidos')
+      - ref('fct_itens_pedido')
+      - ref('dim_clientes')
+      - ref('dim_produtos')
+      - ref('dim_datas')
+      - ref('mart_receita_mensal')
+
+  - name: site_do_portfolio
+    type: application
+    maturity: medium
+    description: O site do portfólio lê a receita mensal e a taxa de recompra.
+    owner:
+      name: Camila Pereira Raimundo
+    depends_on:
+      - ref('mart_receita_mensal')
+      - ref('mart_recompra')
