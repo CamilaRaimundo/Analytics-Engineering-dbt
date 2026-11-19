@@ -1,0 +1,199 @@
+version: 2
+
+# Os modelos de core têm contrato: nome e tipo de cada coluna são garantidos.
+# Se alguém mudar o SQL e uma coluna mudar de tipo ou sumir, o dbt recusa a
+# construção antes de o Power BI quebrar na atualização agendada.
+
+models:
+  - name: dim_clientes
+    description: Uma linha por pessoa. Resolve a armadilha do customer_id da Olist.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: pessoa_id
+        data_type: varchar
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: cidade
+        data_type: varchar
+      - name: uf
+        data_type: varchar
+        data_tests: [not_null]
+      - name: quantidade_de_pedidos
+        data_type: bigint
+        data_tests: [nao_negativo]
+      - name: pedidos_entregues
+        data_type: bigint
+        data_tests: [nao_negativo]
+      - name: primeira_compra_em
+        data_type: timestamp
+      - name: ultima_compra_em
+        data_type: timestamp
+      - name: recorrente
+        data_type: boolean
+
+  - name: dim_produtos
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: produto_id
+        data_type: varchar
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: categoria
+        data_type: varchar
+        data_tests: [not_null]
+      - name: categoria_em_ingles
+        data_type: varchar
+        data_tests: [not_null]
+      - name: peso_g
+        data_type: bigint
+      - name: volume_cm3
+        data_type: bigint
+      - name: quantidade_de_fotos
+        data_type: bigint
+
+  - name: dim_vendedores
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: vendedor_id
+        data_type: varchar
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: cidade
+        data_type: varchar
+      - name: uf
+        data_type: varchar
+
+  - name: dim_datas
+    description: Calendário contínuo. Marcar como tabela de datas no Power BI.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: data
+        data_type: date
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: ano
+        data_type: integer
+      - name: mes
+        data_type: integer
+      - name: ano_mes
+        data_type: varchar
+      - name: trimestre
+        data_type: integer
+      - name: dia_da_semana
+        data_type: integer
+      - name: fim_de_semana
+        data_type: boolean
+
+  - name: fct_pedidos
+    description: Uma linha por pedido, com itens, pagamento e nota já agregados.
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: pedido_id
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests:
+          - unique
+          - not_null
+          - cobre_toda_a_origem:
+              arguments:
+                origem: ref('stg_olist__pedidos')
+                coluna_da_origem: pedido_id
+      - name: pessoa_id
+        data_type: varchar
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_clientes')
+                field: pessoa_id
+      - name: status
+        data_type: varchar
+      - name: entregue
+        data_type: boolean
+      - name: comprado_em
+        data_type: timestamp
+      - name: data_da_compra
+        data_type: date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_datas')
+                field: data
+      - name: entregue_em
+        data_type: timestamp
+      - name: prazo_estimado_em
+        data_type: timestamp
+      - name: dias_para_entregar
+        data_type: bigint
+        data_tests: [nao_negativo]
+      - name: atrasou
+        data_type: boolean
+      - name: quantidade_de_itens
+        data_type: bigint
+      - name: valor_produtos
+        data_type: decimal(18,2)
+        data_tests: [nao_negativo]
+      - name: valor_frete
+        data_type: decimal(18,2)
+        data_tests: [nao_negativo]
+      - name: valor_total
+        data_type: decimal(18,2)
+        data_tests: [nao_negativo]
+      - name: valor_pago
+        data_type: decimal(18,2)
+        data_tests: [nao_negativo]
+      - name: forma_de_pagamento
+        data_type: varchar
+      - name: parcelas
+        data_type: bigint
+      - name: nota
+        data_type: bigint
+
+  - name: fct_itens_pedido
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: item_id
+        data_type: varchar
+        constraints: [{type: not_null}]
+        data_tests: [unique, not_null]
+      - name: pedido_id
+        data_type: varchar
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fct_pedidos')
+                field: pedido_id
+      - name: item_numero
+        data_type: bigint
+      - name: produto_id
+        data_type: varchar
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_produtos')
+                field: produto_id
+      - name: vendedor_id
+        data_type: varchar
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_vendedores')
+                field: vendedor_id
+      - name: pessoa_id
+        data_type: varchar
+      - name: data_da_compra
+        data_type: date
+      - name: entregue
+        data_type: boolean
+      - name: valor_produto
+        data_type: decimal(18,2)
+      - name: valor_frete
+        data_type: decimal(18,2)
+      - name: valor_total
+        data_type: decimal(18,2)
