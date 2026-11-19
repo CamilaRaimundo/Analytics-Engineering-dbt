@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_olist__clientes
+    description: Cliente por pedido, com a pessoa identificada por pessoa_id.
+    columns:
+      - name: cliente_pedido_id
+        data_tests: [unique, not_null]
+      - name: pessoa_id
+        data_tests: [not_null]
+      - name: uf
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO]
+
+  - name: stg_olist__vendedores
+    columns:
+      - name: vendedor_id
+        data_tests: [unique, not_null]
+
+  - name: stg_olist__produtos
+    columns:
+      - name: produto_id
+        data_tests: [unique, not_null]
+
+  - name: stg_olist__categorias
+    columns:
+      - name: categoria
+        data_tests: [unique, not_null]
+
+  - name: stg_olist__pedidos
+    columns:
+      - name: pedido_id
+        data_tests: [unique, not_null]
+      - name: cliente_pedido_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_olist__clientes')
+                field: cliente_pedido_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [created, approved, invoiced, processing, shipped, delivered, canceled, unavailable]
+
+  - name: stg_olist__itens_pedido
+    columns:
+      - name: item_id
+        data_tests: [unique, not_null]
+      - name: pedido_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__pedidos')
+                field: pedido_id
+      - name: produto_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_olist__produtos')
+                field: produto_id
+      - name: valor_produto
+        data_tests: [not_null, nao_negativo]
+      - name: valor_frete
+        data_tests: [not_null, nao_negativo]
+
+  - name: stg_olist__pagamentos
+    columns:
+      - name: pagamento_id
+        data_tests: [unique, not_null]
+      - name: valor_pago
+        data_tests: [nao_negativo]
+
+  - name: stg_olist__avaliacoes
+    columns:
+      - name: nota
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
