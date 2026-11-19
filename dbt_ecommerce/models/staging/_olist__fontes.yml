@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: olist
+    description: >
+      Tabelas no formato do Brazilian E-Commerce Public Dataset by Olist
+      (Kaggle, CC BY-NC-SA 4.0). Nos testes, o schema raw recebe a base em
+      escala do P3, que reproduz o esquema e as proporções do dataset.
+    schema: raw
+    tables:
+      - name: olist_customers
+        description: Um customer_id por pedido. A pessoa é customer_unique_id.
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]
+      - name: olist_sellers
+        columns:
+          - name: seller_id
+            data_tests: [unique, not_null]
+      - name: olist_products
+        columns:
+          - name: product_id
+            data_tests: [unique, not_null]
+      - name: product_category_translation
+      - name: olist_orders
+        loaded_at_field: order_purchase_timestamp
+        columns:
+          - name: order_id
+            data_tests: [unique, not_null]
+      - name: olist_order_items
+      - name: olist_order_payments
+      - name: olist_order_reviews
