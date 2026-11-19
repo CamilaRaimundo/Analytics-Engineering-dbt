@@ -20,6 +20,11 @@ snapshot-paths: ["snapshots"]
 
 clean-targets: ["target", "dbt_packages"]
 
+flags:
+  # O dbt manda estatística de uso anônima por padrão. Num projeto que pode
+  # rodar sobre dado de cliente, nada sai da máquina sem decisão explícita.
+  send_anonymous_usage_stats: false
+
 vars:
   # Pedido entregue com até este atraso, em dias, ainda conta como no prazo.
   # Fica como variável para a área de negócio poder discutir o número sem

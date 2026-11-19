@@ -1,1 +1,4 @@
 data/
+dbt_ecommerce/.user.yml
+dbt_ecommerce/target/
+dbt_ecommerce/logs/
