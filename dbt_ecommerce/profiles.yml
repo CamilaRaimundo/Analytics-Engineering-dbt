@@ -1,0 +1,14 @@
+# O caminho do banco vem de variável de ambiente, nunca escrito aqui. Assim o
+# mesmo projeto roda no teste (banco temporário), na máquina de quem estuda e
+# no CI sem editar arquivo.
+dbt_ecommerce:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'target/warehouse.duckdb') }}"
+      threads: 4
+    ci:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH') }}"
+      threads: 2

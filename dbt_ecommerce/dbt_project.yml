@@ -1,0 +1,46 @@
+# Projeto dbt do data warehouse de e-commerce.
+#
+# Três camadas, cada uma com uma responsabilidade:
+#   staging       uma view por tabela de origem: renomeia, tipa e limpa.
+#                 Nada de JOIN aqui.
+#   intermediate  agrega no grão do pedido para os marts não sofrerem fan-out.
+#   marts         o que o BI consome: dimensões e fatos com contrato.
+
+name: dbt_ecommerce
+version: "1.0.0"
+config-version: 2
+profile: dbt_ecommerce
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Pedido entregue com até este atraso, em dias, ainda conta como no prazo.
+  # Fica como variável para a área de negócio poder discutir o número sem
+  # mexer em SQL.
+  tolerancia_de_atraso_dias: 0
+
+models:
+  dbt_ecommerce:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
+
+snapshots:
+  dbt_ecommerce:
+    +target_schema: snapshots
+
+tests:
+  dbt_ecommerce:
+    +severity: error
