@@ -1,0 +1,157 @@
+{
+  "dados": "simulados no esquema da Olist",
+  "itens": 31699,
+  "pedidos": 20000,
+  "pessoas": 18847,
+  "pessoas_recorrentes": 566,
+  "projeto": "p4-analytics-engineering-dbt",
+  "receita_mensal": [
+    {
+      "ano_mes": "2017-01",
+      "pedidos_entregues": 833,
+      "receita": 197305.55,
+      "ticket_medio": 236.86
+    },
+    {
+      "ano_mes": "2017-02",
+      "pedidos_entregues": 753,
+      "receita": 181546.63,
+      "ticket_medio": 241.1
+    },
+    {
+      "ano_mes": "2017-03",
+      "pedidos_entregues": 786,
+      "receita": 189063.74,
+      "ticket_medio": 240.54
+    },
+    {
+      "ano_mes": "2017-04",
+      "pedidos_entregues": 767,
+      "receita": 180855.06,
+      "ticket_medio": 235.8
+    },
+    {
+      "ano_mes": "2017-05",
+      "pedidos_entregues": 832,
+      "receita": 190778.11,
+      "ticket_medio": 229.3
+    },
+    {
+      "ano_mes": "2017-06",
+      "pedidos_entregues": 856,
+      "receita": 212124.52,
+      "ticket_medio": 247.81
+    },
+    {
+      "ano_mes": "2017-07",
+      "pedidos_entregues": 785,
+      "receita": 187670.19,
+      "ticket_medio": 239.07
+    },
+    {
+      "ano_mes": "2017-08",
+      "pedidos_entregues": 865,
+      "receita": 207028.56,
+      "ticket_medio": 239.34
+    },
+    {
+      "ano_mes": "2017-09",
+      "pedidos_entregues": 775,
+      "receita": 178159.33,
+      "ticket_medio": 229.88
+    },
+    {
+      "ano_mes": "2017-10",
+      "pedidos_entregues": 829,
+      "receita": 202852.47,
+      "ticket_medio": 244.7
+    },
+    {
+      "ano_mes": "2017-11",
+      "pedidos_entregues": 831,
+      "receita": 196810.8,
+      "ticket_medio": 236.84
+    },
+    {
+      "ano_mes": "2017-12",
+      "pedidos_entregues": 794,
+      "receita": 182259.62,
+      "ticket_medio": 229.55
+    },
+    {
+      "ano_mes": "2018-01",
+      "pedidos_entregues": 863,
+      "receita": 210559.36,
+      "ticket_medio": 243.99
+    },
+    {
+      "ano_mes": "2018-02",
+      "pedidos_entregues": 745,
+      "receita": 175072.7,
+      "ticket_medio": 235.0
+    },
+    {
+      "ano_mes": "2018-03",
+      "pedidos_entregues": 837,
+      "receita": 207182.78,
+      "ticket_medio": 247.53
+    },
+    {
+      "ano_mes": "2018-04",
+      "pedidos_entregues": 805,
+      "receita": 191216.36,
+      "ticket_medio": 237.54
+    },
+    {
+      "ano_mes": "2018-05",
+      "pedidos_entregues": 805,
+      "receita": 194114.6,
+      "ticket_medio": 241.14
+    },
+    {
+      "ano_mes": "2018-06",
+      "pedidos_entregues": 790,
+      "receita": 192635.34,
+      "ticket_medio": 243.84
+    },
+    {
+      "ano_mes": "2018-07",
+      "pedidos_entregues": 818,
+      "receita": 196495.23,
+      "ticket_medio": 240.21
+    },
+    {
+      "ano_mes": "2018-08",
+      "pedidos_entregues": 845,
+      "receita": 210279.96,
+      "ticket_medio": 248.85
+    },
+    {
+      "ano_mes": "2018-09",
+      "pedidos_entregues": 763,
+      "receita": 179288.32,
+      "ticket_medio": 234.98
+    },
+    {
+      "ano_mes": "2018-10",
+      "pedidos_entregues": 852,
+      "receita": 200456.1,
+      "ticket_medio": 235.28
+    },
+    {
+      "ano_mes": "2018-11",
+      "pedidos_entregues": 761,
+      "receita": 182861.13,
+      "ticket_medio": 240.29
+    },
+    {
+      "ano_mes": "2018-12",
+      "pedidos_entregues": 830,
+      "receita": 201031.29,
+      "ticket_medio": 242.21
+    }
+  ],
+  "receita_total": 4647647.75,
+  "taxa_de_atraso": 0.09165808444902163,
+  "taxa_de_recompra_pct": 3.0
+}
