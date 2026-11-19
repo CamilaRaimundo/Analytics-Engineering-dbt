@@ -1,0 +1,41 @@
+# P4: Analytics Engineering com dbt.
+#
+# Data warehouse de e-commerce em camadas (staging, intermediate, marts), com
+# testes de dado, contrato de modelo, carga incremental e histórico SCD2.
+# Roda no DuckDB, que dispensa servidor; o mesmo projeto aponta para o
+# PostgreSQL trocando o profile.
+
+[project]
+name = "warehouse-dbt"
+version = "1.0.0"
+description = "P4: data warehouse de e-commerce com dbt, testes e contratos"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "shared",
+    "sql-ecommerce",
+    "pandas>=2.2",
+    "duckdb>=1.1",
+    "dbt-core>=1.9",
+    "dbt-duckdb>=1.9",
+    "typer>=0.15",
+    "rich>=13.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/warehouse_dbt"]
+
+[tool.uv.sources]
+shared = { workspace = true }
+sql-ecommerce = { workspace = true }
+
+[tool.coverage.run]
+source_pkgs = ["warehouse_dbt"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
