@@ -72,7 +72,8 @@ def gravar_raw(banco: Path, tabelas: Mapping[str, pd.DataFrame]) -> dict[str, in
         conexao.execute("create schema if not exists raw")
         for nome, df in tabelas.items():
             conexao.register("_origem", df)
-            conexao.execute(f"create or replace table raw.{nome} as select * from _origem")
+            # Nome conferido contra a lista fechada no início da função.
+            conexao.execute(f"create or replace table raw.{nome} as select * from _origem")  # nosec B608
             conexao.unregister("_origem")
             contagem[nome] = len(df)
     _log.info("raw carregada", extra={"tabelas": len(contagem), "linhas": sum(contagem.values())})
