@@ -15,6 +15,7 @@ import duckdb
 import typer
 from rich.console import Console
 
+from shared.execucao import atual, medir
 from shared.registro import configurar
 from shared.resultados import gravar_resultados
 from warehouse_dbt.carga import gravar_raw, tabelas_de_teste, tabelas_dos_csvs, tabelas_em_escala
@@ -55,6 +56,7 @@ def principal(verboso: Annotated[bool, typer.Option("--verboso", "-v")] = False)
 
 
 @app.command()
+@medir("p4", "construir")
 def construir(
     origem: Annotated[Origem, typer.Option()] = Origem.escala,
     pedidos: Annotated[int, typer.Option(min=10, max=MAX_PEDIDOS)] = 20_000,
@@ -68,6 +70,8 @@ def construir(
     # reprocessaria só os últimos 30 dias e manteria os pedidos antigos com o
     # valor da carga anterior. O full refresh reconstrói a fato do zero.
     resultado = rodar(["build", "--full-refresh"], banco)
+    atual().contar("nos_dbt", len(resultado.nos))
+    atual().contar("avisos_dbt", len(resultado.avisos()))
     console.print(f"[green]{len(resultado.nos)} nós construídos e testados[/green]")
     for aviso in resultado.avisos():
         console.print(f"[yellow]aviso: {aviso}[/yellow]")
