@@ -16,7 +16,13 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-PROJETO = Path(__file__).resolve().parents[2] / "dbt_ecommerce"
+_EMPACOTADO = Path(__file__).resolve().parent / "dbt_ecommerce"
+# No repositório do P4, o projeto dbt fica na raiz. Instalado como dependência
+# (o P9 orquestra este warehouse), o pacote leva uma cópia, porque a raiz do
+# repositório não vem junto.
+PROJETO = (
+    _EMPACOTADO if _EMPACOTADO.is_dir() else Path(__file__).resolve().parents[2] / "dbt_ecommerce"
+)
 
 # Lista fechada de comandos. O executor não repassa comando arbitrário: só o
 # que o fluxo do projeto usa.
