@@ -64,3 +64,10 @@ Thumbs.db
 *.tfstate.*
 *.tfplan
 crash.log
+
+# Regras próprias deste projeto.
+data/
+dbt_ecommerce/.user.yml
+dbt_ecommerce/target/
+dbt_ecommerce/logs/
+dbt_ecommerce/data/
