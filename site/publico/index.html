@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>P4. Analytics engineering com dbt | Camila Pereira Raimundo</title>
+<meta name="description" content="Analytics engineering com dbt: Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?">
+<link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg class="definicoes" aria-hidden="true" focusable="false" width="0" height="0"><defs><pattern id="mm-fino" width="4" height="4" patternUnits="userSpaceOnUse"><path class="grade-fina" d="M4 0H0V4"/></pattern><pattern id="mm" width="20" height="20" patternUnits="userSpaceOnUse"><rect class="papel" width="20" height="20"/><rect width="20" height="20" fill="url(#mm-fino)"/><path class="grade-grossa" d="M20 0H0V20"/></pattern></defs></svg>
+<a class="pular" href="#conteudo">Pular para o projeto</a>
+<header class="topo">
+  <div class="faixa">
+    <p class="subtitulo">Portfólio de BI e ciência de dados, trilha de BI</p>
+    <h1>P4. Analytics engineering com dbt</h1>
+    <p class="apresentacao">Projeto de Camila Pereira Raimundo. O gráfico e os números abaixo são gerados do resultado que o próprio projeto gravou ao rodar, sem número digitado à mão.</p>
+    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="faixa" aria-label="Projeto">
+    
+<article class="projeto" id="p4" aria-labelledby="titulo-p4">
+  <div class="projeto-texto">
+    <p class="codigo">P4</p>
+    <h3 id="titulo-p4">Analytics engineering com dbt</h3>
+    <p class="pergunta">Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?</p>
+    <p><span class="selo">Dados simulados</span> <span class="fonte">Base em escala do P3, no esquema da Olist</span></p>
+    <dl class="numeros"><div class="numero"><dt>20.000</dt><dd>pedidos na fato, com contrato de tipos</dd></div><div class="numero"><dt>3,0%</dt><dd>de recompra, contando a pessoa e não o cadastro</dd></div><div class="numero"><dt>9,2%</dt><dd>dos pedidos entregues com atraso</dd></div></dl>
+    <p class="achado">Agregar antes de juntar: sem isso a receita sai inflada e nenhum erro aparece.</p>
+    <ul class="ferramentas" aria-label="Ferramentas"><li>dbt</li><li>DuckDB</li><li>SCD2</li><li>testes de dado</li></ul>
+    <p class="acoes"><a class="link" href="https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt">Código do P4 no GitHub</a></p>
+  </div>
+  <figure class="projeto-grafico">
+    <svg class="grafico" viewBox="0 0 560 260" role="img" aria-label="Receita mensal do mart financeiro do P4"><title>Receita mensal do mart financeiro do P4</title><desc>Linha com a receita de cada mês no mart financeiro.</desc><rect class="folha" x="0" y="0" width="560" height="260" fill="url(#mm)"/><line class="eixo" x1="120" y1="208" x2="448" y2="208"/><text class="rotulo" x="114.0" y="28.0" text-anchor="end">R$ 212.125</text><text class="rotulo" x="114.0" y="212.0" text-anchor="end">R$ 0</text><text class="rotulo" x="120.0" y="232.0" text-anchor="start">2017-01</text><text class="rotulo" x="448.0" y="232.0" text-anchor="end">2018-12</text><polyline class="linha destaque" points="120.0,36.9 134.3,50.5 148.5,44.0 162.8,51.1 177.0,42.5 191.3,24.0 205.6,45.2 219.8,28.4 234.1,53.5 248.3,32.0 262.6,37.3 276.9,49.9 291.1,25.4 305.4,56.1 319.7,28.3 333.9,42.1 348.2,39.6 362.4,40.9 376.7,37.6 391.0,25.6 405.2,52.5 419.5,34.1 433.7,49.4 448.0,33.6"/><text class="legenda" x="456.0" y="37.6" text-anchor="start">receita</text><text class="anotacao" x="16.0" y="254.0" text-anchor="start">R$ 4.647.648 em 24 meses</text></svg>
+    <details>
+      <summary>Ver os números do gráfico</summary>
+      <div class="tabela-rolagem"><table><tbody><tr><th scope="row">2017-01</th><td>R$ 197.306</td></tr><tr><th scope="row">2017-02</th><td>R$ 181.547</td></tr><tr><th scope="row">2017-03</th><td>R$ 189.064</td></tr><tr><th scope="row">2017-04</th><td>R$ 180.855</td></tr><tr><th scope="row">2017-05</th><td>R$ 190.778</td></tr><tr><th scope="row">2017-06</th><td>R$ 212.125</td></tr><tr><th scope="row">2017-07</th><td>R$ 187.670</td></tr><tr><th scope="row">2017-08</th><td>R$ 207.029</td></tr><tr><th scope="row">2017-09</th><td>R$ 178.159</td></tr><tr><th scope="row">2017-10</th><td>R$ 202.852</td></tr><tr><th scope="row">2017-11</th><td>R$ 196.811</td></tr><tr><th scope="row">2017-12</th><td>R$ 182.260</td></tr><tr><th scope="row">2018-01</th><td>R$ 210.559</td></tr><tr><th scope="row">2018-02</th><td>R$ 175.073</td></tr><tr><th scope="row">2018-03</th><td>R$ 207.183</td></tr><tr><th scope="row">2018-04</th><td>R$ 191.216</td></tr><tr><th scope="row">2018-05</th><td>R$ 194.115</td></tr><tr><th scope="row">2018-06</th><td>R$ 192.635</td></tr><tr><th scope="row">2018-07</th><td>R$ 196.495</td></tr><tr><th scope="row">2018-08</th><td>R$ 210.280</td></tr><tr><th scope="row">2018-09</th><td>R$ 179.288</td></tr><tr><th scope="row">2018-10</th><td>R$ 200.456</td></tr><tr><th scope="row">2018-11</th><td>R$ 182.861</td></tr><tr><th scope="row">2018-12</th><td>R$ 201.031</td></tr></tbody></table></div>
+    </details>
+  </figure>
+</article>
+  </section>
+</main>
+<footer class="faixa rodape">
+  <p>Dados reais: ONS, Dados Abertos (CC BY); State of Data Brazil, Data Hackers e Bain &amp; Company (CC BY-NC-SA 4.0). Fontes tipográficas Atkinson Hyperlegible Next e IBM Plex Mono, licença SIL OFL 1.1.</p>
+</footer>
+</body>
+</html>

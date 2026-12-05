@@ -71,3 +71,7 @@ dbt_ecommerce/.user.yml
 dbt_ecommerce/target/
 dbt_ecommerce/logs/
 dbt_ecommerce/data/
+
+# Vercel: vínculo local da CLI e variáveis que ela baixa. Nunca vão para o Git.
+.vercel/
+.env*.local
