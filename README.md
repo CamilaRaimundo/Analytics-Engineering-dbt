@@ -1,15 +1,15 @@
-# P4. Analytics Engineering com dbt
+# Analytics Engineering com dbt
 
-[![CI](https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt/actions/workflows/ci.yml)
+[![CI](https://github.com/CamilaRaimundo/Analytics-Engineering-dbt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/Analytics-Engineering-dbt/actions/workflows/ci.yml)
 
-Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Site do projeto: [camila-raimundo-p4.vercel.app](https://camila-raimundo-p4.vercel.app).
+Parte do [Portfólio de Ciência de Dados](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados) de Camila Pereira Raimundo. Site do projeto: [analytics-engineering-dbt.vercel.app](https://analytics-engineering-dbt.vercel.app).
 
 Data warehouse de e-commerce em três camadas, construído e testado pelo dbt:
 staging, intermediate e marts, com contrato de tipos, fato incremental,
 histórico SCD2, teste unitário de SQL e exposures que ligam cada modelo ao
 painel que o consome.
 
-> **Dados simulados no esquema da Olist.** A base em escala do P3 reproduz as
+> **Dados simulados no esquema da Olist.** A base em escala do SQL Analítico reproduz as
 > tabelas e as proporções do Brazilian E-Commerce Public Dataset by Olist
 > (Kaggle, CC BY-NC-SA 4.0). Com os CSVs reais baixados, o mesmo projeto roda
 > sobre eles: `--origem csv --pasta-csv <pasta>`.
@@ -17,7 +17,7 @@ painel que o consome.
 ## Por que este projeto existe
 
 As vagas de BI pleno e de Analytics Engineer pedem SQL, modelagem dimensional
-e **dbt**. O P3 mostra que eu sei escrever SQL analítico; este mostra que sei
+e **dbt**. O SQL Analítico mostra que eu sei escrever SQL analítico; este mostra que sei
 transformar SQL em um warehouse que outra pessoa consegue manter, testar e
 confiar.
 
@@ -65,7 +65,7 @@ caminho.
 
 **2. Cliente é a pessoa, não o `customer_id`.** Na Olist o `customer_id` muda a
 cada compra. `dim_clientes` agrupa por `customer_unique_id`, e a recompra do
-P4 bate com a calculada à mão no P3 (20% na base de teste).
+Analytics Engineering bate com a calculada à mão no SQL Analítico (20% na base de teste).
 
 **3. Incremental com janela e chave.** `fct_pedidos` processa só os pedidos
 dos últimos 30 dias a partir do último carregado e substitui pela chave

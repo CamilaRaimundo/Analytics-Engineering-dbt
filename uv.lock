@@ -1309,7 +1309,7 @@ wheels = [
 [[package]]
 name = "shared"
 version = "1.0.0"
-source = { git = "https://github.com/CamilaRaimundo/biblioteca-comum?tag=v1.0.0#2683488188cae5d41132a1043bf626acc7d47aef" }
+source = { git = "https://github.com/CamilaRaimundo/Biblioteca-Comum?tag=v1.0.0#2683488188cae5d41132a1043bf626acc7d47aef" }
 dependencies = [
     { name = "duckdb" },
     { name = "faker" },
@@ -1366,7 +1366,7 @@ wheels = [
 [[package]]
 name = "sql-ecommerce"
 version = "1.0.0"
-source = { git = "https://github.com/CamilaRaimundo/p3-sql-analitico-ecommerce?tag=v1.0.0#5e01d87b4203aeaeaa1ec32be5818e5fdde3c55e" }
+source = { git = "https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce?tag=v1.0.1#ef08274eb8372376e415a125767b53df9c63e3a8" }
 dependencies = [
     { name = "duckdb" },
     { name = "pandas" },
@@ -1580,8 +1580,8 @@ requires-dist = [
     { name = "duckdb", specifier = ">=1.1" },
     { name = "pandas", specifier = ">=2.2" },
     { name = "rich", specifier = ">=13.9" },
-    { name = "shared", git = "https://github.com/CamilaRaimundo/biblioteca-comum?tag=v1.0.0" },
-    { name = "sql-ecommerce", git = "https://github.com/CamilaRaimundo/p3-sql-analitico-ecommerce?tag=v1.0.0" },
+    { name = "shared", git = "https://github.com/CamilaRaimundo/Biblioteca-Comum?tag=v1.0.0" },
+    { name = "sql-ecommerce", git = "https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce?tag=v1.0.1" },
     { name = "typer", specifier = ">=0.15" },
 ]
 
