@@ -1,5 +1,9 @@
 # P4. Analytics Engineering com dbt
 
+[![CI](https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/p4-analytics-engineering-dbt/actions/workflows/ci.yml)
+
+Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Site do projeto: [camila-raimundo-p4.vercel.app](https://camila-raimundo-p4.vercel.app).
+
 Data warehouse de e-commerce em três camadas, construído e testado pelo dbt:
 staging, intermediate e marts, com contrato de tipos, fato incremental,
 histórico SCD2, teste unitário de SQL e exposures que ligam cada modelo ao
@@ -91,8 +95,7 @@ sozinha a cada recategorização.
 ## Como rodar
 
 ```bash
-uv sync --all-packages --all-groups
-cd p4-analytics-engineering-dbt
+uv sync --all-groups
 
 uv run python -m warehouse_dbt construir              # base em escala, 20 mil pedidos
 uv run python -m warehouse_dbt construir --origem teste
@@ -106,7 +109,7 @@ executável `dbt` no PATH.
 ## Como testar
 
 ```bash
-uv run pytest p4-analytics-engineering-dbt
+uv run pytest
 ```
 
 ## Segurança e LGPD
