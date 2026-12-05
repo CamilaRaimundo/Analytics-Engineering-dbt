@@ -35,8 +35,8 @@ packages = ["src/warehouse_dbt"]
 # Dependências de outros repositórios do portfólio, presas a uma tag.
 # Atualizar é trocar a tag aqui e rodar `uv lock`.
 [tool.uv.sources]
-shared = { git = "https://github.com/CamilaRaimundo/biblioteca-comum", tag = "v1.0.0" }
-sql-ecommerce = { git = "https://github.com/CamilaRaimundo/p3-sql-analitico-ecommerce", tag = "v1.0.0" }
+shared = { git = "https://github.com/CamilaRaimundo/Biblioteca-Comum", tag = "v1.0.0" }
+sql-ecommerce = { git = "https://github.com/CamilaRaimundo/SQL-Analitico-Ecommerce", tag = "v1.0.1" }
 
 [tool.coverage.run]
 omit = ["*/tests/*", "*/__main__.py", "*/conftest.py"]
