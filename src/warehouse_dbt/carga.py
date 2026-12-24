@@ -6,8 +6,8 @@ schema `raw`, do jeito que vieram.
 
 Três origens possíveis:
 
-* `teste`: as nove tabelas do P3 com valores calculados à mão;
-* `escala`: a base em escala do P3, com o esquema e as proporções da Olist;
+* `teste`: as nove tabelas do SQL Analítico com valores calculados à mão;
+* `escala`: a base em escala do SQL Analítico, com o esquema e as proporções da Olist;
 * uma pasta com os CSVs reais da Olist, baixados do Kaggle.
 """
 
@@ -23,7 +23,7 @@ from shared.registro import obter
 from shared.semente import Semente
 from sql_ecommerce.infrastructure import base_em_escala, fixture
 
-_log = obter("p4.carga")
+_log = obter("analytics_dbt.carga")
 
 TABELAS_DA_OLIST: Mapping[str, str] = {
     "olist_customers": "olist_customers_dataset.csv",

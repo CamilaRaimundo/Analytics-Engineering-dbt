@@ -1,4 +1,4 @@
-# P4: Analytics Engineering com dbt.
+# Analytics Engineering com dbt.
 #
 # Data warehouse de e-commerce em camadas (staging, intermediate, marts), com
 # testes de dado, contrato de modelo, carga incremental e histórico SCD2.
@@ -8,7 +8,7 @@
 [project]
 name = "warehouse-dbt"
 version = "1.0.0"
-description = "P4: data warehouse de e-commerce com dbt, testes e contratos"
+description = "Data warehouse de e-commerce com dbt, testes e contratos"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "shared",
@@ -28,7 +28,7 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/warehouse_dbt"]
 
-# O projeto dbt vai dentro do pacote para o P9 conseguir rodar o warehouse.
+# O projeto dbt vai dentro do pacote para a Orquestração com Dagster conseguir rodar o warehouse.
 [tool.hatch.build.targets.wheel.force-include]
 "dbt_ecommerce" = "warehouse_dbt/dbt_ecommerce"
 

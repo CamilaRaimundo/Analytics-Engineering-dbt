@@ -1,4 +1,4 @@
-"""Fixtures do P4.
+"""Fixtures do Analytics Engineering.
 
 Construir o warehouse leva alguns segundos, então a base de teste é
 construída uma vez por sessão. Testes que alteram a raw (incremental,

@@ -2,4 +2,4 @@
 
 from warehouse_dbt.cli import app
 
-app(prog_name="p4")
+app(prog_name="analytics-dbt")
