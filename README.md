@@ -14,6 +14,8 @@ painel que o consome.
 > (Kaggle, CC BY-NC-SA 4.0). Com os CSVs reais baixados, o mesmo projeto roda
 > sobre eles: `--origem csv --pasta-csv <pasta>`.
 
+![Agregar antes de juntar: sem isso a receita sai inflada e nenhum erro aparece.](docs/resultado.png)
+
 ## Por que este projeto existe
 
 As vagas de BI pleno e de Analytics Engineer pedem SQL, modelagem dimensional
@@ -55,7 +57,7 @@ flowchart LR
 | intermediate | ephemeral | Agrega cada lado no grão do pedido antes de juntar. |
 | marts | table e incremental | O que o BI consome. Core tem contrato de tipos. |
 
-## Cinco decisões que caem em entrevista
+## Cinco decisões do projeto
 
 **1. Agregar antes de juntar.** Um pedido com 3 itens e 2 pagamentos vira 6
 linhas num JOIN direto, e a receita sai inflada sem erro. Os modelos
