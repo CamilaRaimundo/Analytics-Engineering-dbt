@@ -1,8 +1,8 @@
-"""Linha de comando do P4.
+"""Linha de comando do Analytics Engineering.
 
-p4 construir   carrega a raw e roda `dbt build` (modelos, snapshot, testes)
-p4 documentar  gera a documentação navegável do dbt (catálogo e linhagem)
-p4 resultados  grava o resumo que o site do portfólio lê
+python -m warehouse_dbt construir   carrega a raw e roda `dbt build` (modelos, snapshot, testes)
+python -m warehouse_dbt documentar  gera a documentação navegável do dbt (catálogo e linhagem)
+python -m warehouse_dbt resultados  grava o resumo que o site do portfólio lê
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from warehouse_dbt.carga import gravar_raw, tabelas_de_teste, tabelas_dos_csvs, 
 from warehouse_dbt.executor import rodar
 
 app = typer.Typer(
-    help="P4: data warehouse de e-commerce com dbt.", no_args_is_help=True, add_completion=False
+    help="Data warehouse de e-commerce com dbt.", no_args_is_help=True, add_completion=False
 )
 console = Console()
 
@@ -56,7 +56,7 @@ def principal(verboso: Annotated[bool, typer.Option("--verboso", "-v")] = False)
 
 
 @app.command()
-@medir("p4", "construir")
+@medir("analytics_dbt", "construir")
 def construir(
     origem: Annotated[Origem, typer.Option()] = Origem.escala,
     pedidos: Annotated[int, typer.Option(min=10, max=MAX_PEDIDOS)] = 20_000,
@@ -103,7 +103,7 @@ def resultados(
         ).fetchall()
 
     dados = {
-        "projeto": "p4-analytics-engineering-dbt",
+        "projeto": "Analytics-Engineering-dbt",
         "dados": "simulados no esquema da Olist",
         "pedidos": pedidos,
         "itens": itens,

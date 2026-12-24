@@ -5,47 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
 <title>Analytics Engineering com dbt | Camila Pereira Raimundo</title>
-<meta name="description" content="Analytics Engineering com dbt: Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?">
-<link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
+<meta name="description" content="Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?">
+<meta name="author" content="Camila Pereira Raimundo">
+<link rel="canonical" href="https://analytics-engineering-dbt.vercel.app">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Camila Pereira Raimundo">
+<meta property="og:title" content="Analytics Engineering com dbt | Camila Pereira Raimundo">
+<meta property="og:description" content="Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?">
+<meta property="og:url" content="https://analytics-engineering-dbt.vercel.app">
+<meta property="og:image" content="https://analytics-engineering-dbt.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
 <svg class="definicoes" aria-hidden="true" focusable="false" width="0" height="0"><defs><pattern id="mm-fino" width="4" height="4" patternUnits="userSpaceOnUse"><path class="grade-fina" d="M4 0H0V4"/></pattern><pattern id="mm" width="20" height="20" patternUnits="userSpaceOnUse"><rect class="papel" width="20" height="20"/><rect width="20" height="20" fill="url(#mm-fino)"/><path class="grade-grossa" d="M20 0H0V20"/></pattern></defs></svg>
-<a class="pular" href="#conteudo">Pular para o projeto</a>
+<a class="pular" href="#conteudo">Pular para o resultado</a>
 <header class="topo">
   <div class="faixa">
-    <p class="subtitulo">Portfólio de Ciência de Dados, análise e engenharia de dados</p>
+    <p class="subtitulo"><a href="https://camila-raimundo.vercel.app">Camila Pereira Raimundo, Cientista de Dados</a></p>
     <h1>Analytics Engineering com dbt</h1>
-    <p class="apresentacao">Projeto de Camila Pereira Raimundo. O gráfico e os números abaixo são gerados do resultado que o próprio projeto gravou ao rodar, sem número digitado à mão.</p>
-    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/Analytics-Engineering-dbt">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
+    <p class="pergunta">Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?</p>
+    <p class="origem"><span class="selo">Dados simulados</span> <span class="fonte">Base em escala do SQL Analítico, no esquema da Olist</span></p>
+    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/Analytics-Engineering-dbt">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a></p>
   </div>
 </header>
 <main id="conteudo">
-  <section class="faixa" aria-label="Projeto">
-    
-<article class="projeto" id="analytics-engineering-dbt" aria-labelledby="titulo-analytics-engineering-dbt">
-  <div class="projeto-texto">
-    <h3 id="titulo-analytics-engineering-dbt">Analytics Engineering com dbt</h3>
-    <p class="pergunta">Como transformar SQL num warehouse que outra pessoa consegue manter e confiar?</p>
-    <p><span class="selo">Dados simulados</span> <span class="fonte">Base em escala do SQL Analítico, no esquema da Olist</span></p>
-    <dl class="numeros"><div class="numero"><dt>20.000</dt><dd>pedidos na fato, com contrato de tipos</dd></div><div class="numero"><dt>3,0%</dt><dd>de recompra, contando a pessoa e não o cadastro</dd></div><div class="numero"><dt>9,2%</dt><dd>dos pedidos entregues com atraso</dd></div></dl>
-    <p class="achado">Agregar antes de juntar: sem isso a receita sai inflada e nenhum erro aparece.</p>
-    <ul class="ferramentas" aria-label="Ferramentas"><li>dbt</li><li>DuckDB</li><li>SCD2</li><li>testes de dado</li></ul>
-    <p class="acoes"><a class="link" href="https://github.com/CamilaRaimundo/Analytics-Engineering-dbt">Código no GitHub</a></p>
-  </div>
-  <figure class="projeto-grafico">
+  <section class="faixa resultado" aria-labelledby="titulo-resultado">
+    <div class="projeto-texto">
+      <h2 id="titulo-resultado">Resultado</h2>
+      <dl class="numeros"><div class="numero"><dt>20.000</dt><dd>pedidos na fato, com contrato de tipos</dd></div><div class="numero"><dt>3,0%</dt><dd>de recompra, contando a pessoa e não o cadastro</dd></div><div class="numero"><dt>9,2%</dt><dd>dos pedidos entregues com atraso</dd></div></dl>
+      <p class="achado">Agregar antes de juntar: sem isso a receita sai inflada e nenhum erro aparece.</p>
+    </div>
+    <figure class="projeto-grafico">
     <svg class="grafico" viewBox="0 0 560 260" role="img" aria-label="Receita mensal do mart financeiro"><title>Receita mensal do mart financeiro</title><desc>Linha com a receita de cada mês no mart financeiro.</desc><rect class="folha" x="0" y="0" width="560" height="260" fill="url(#mm)"/><line class="eixo" x1="120" y1="208" x2="448" y2="208"/><text class="rotulo" x="114.0" y="28.0" text-anchor="end">R$ 212.125</text><text class="rotulo" x="114.0" y="212.0" text-anchor="end">R$ 0</text><text class="rotulo" x="120.0" y="232.0" text-anchor="start">2017-01</text><text class="rotulo" x="448.0" y="232.0" text-anchor="end">2018-12</text><polyline class="linha destaque" points="120.0,36.9 134.3,50.5 148.5,44.0 162.8,51.1 177.0,42.5 191.3,24.0 205.6,45.2 219.8,28.4 234.1,53.5 248.3,32.0 262.6,37.3 276.9,49.9 291.1,25.4 305.4,56.1 319.7,28.3 333.9,42.1 348.2,39.6 362.4,40.9 376.7,37.6 391.0,25.6 405.2,52.5 419.5,34.1 433.7,49.4 448.0,33.6"/><text class="legenda" x="456.0" y="37.6" text-anchor="start">receita</text><text class="anotacao" x="16.0" y="254.0" text-anchor="start">R$ 4.647.648 em 24 meses</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">2017-01</th><td>R$ 197.306</td></tr><tr><th scope="row">2017-02</th><td>R$ 181.547</td></tr><tr><th scope="row">2017-03</th><td>R$ 189.064</td></tr><tr><th scope="row">2017-04</th><td>R$ 180.855</td></tr><tr><th scope="row">2017-05</th><td>R$ 190.778</td></tr><tr><th scope="row">2017-06</th><td>R$ 212.125</td></tr><tr><th scope="row">2017-07</th><td>R$ 187.670</td></tr><tr><th scope="row">2017-08</th><td>R$ 207.029</td></tr><tr><th scope="row">2017-09</th><td>R$ 178.159</td></tr><tr><th scope="row">2017-10</th><td>R$ 202.852</td></tr><tr><th scope="row">2017-11</th><td>R$ 196.811</td></tr><tr><th scope="row">2017-12</th><td>R$ 182.260</td></tr><tr><th scope="row">2018-01</th><td>R$ 210.559</td></tr><tr><th scope="row">2018-02</th><td>R$ 175.073</td></tr><tr><th scope="row">2018-03</th><td>R$ 207.183</td></tr><tr><th scope="row">2018-04</th><td>R$ 191.216</td></tr><tr><th scope="row">2018-05</th><td>R$ 194.115</td></tr><tr><th scope="row">2018-06</th><td>R$ 192.635</td></tr><tr><th scope="row">2018-07</th><td>R$ 196.495</td></tr><tr><th scope="row">2018-08</th><td>R$ 210.280</td></tr><tr><th scope="row">2018-09</th><td>R$ 179.288</td></tr><tr><th scope="row">2018-10</th><td>R$ 200.456</td></tr><tr><th scope="row">2018-11</th><td>R$ 182.861</td></tr><tr><th scope="row">2018-12</th><td>R$ 201.031</td></tr></tbody></table></div>
     </details>
   </figure>
-</article>
   </section>
+  <section class="faixa secao" aria-labelledby="titulo-metodo">
+    <h2 id="titulo-metodo">Como foi feito</h2>
+    <ol class="metodo"><li><h3>Agregar antes de juntar</h3><p>Os modelos intermediários levam itens e pagamentos ao grão do pedido, e um teste confere a receita do mart por outro caminho.</p></li><li><h3>Incremental com janela e chave</h3><p>O status do pedido muda depois da compra, então a carga reprocessa os últimos 30 dias e substitui pela chave.</p></li><li><h3>Contrato nos modelos centrais</h3><p>Nome e tipo de cada coluna são garantidos: o dbt recusa a construção antes de o painel quebrar.</p></li><li><h3>Histórico de categoria</h3><p>Com SCD tipo 2, a receita por categoria do passado não muda quando um produto é recategorizado.</p></li></ol>
+    <ul class="ferramentas" aria-label="Ferramentas"><li>dbt</li><li>DuckDB</li><li>SCD2</li><li>testes de dado</li></ul>
+  </section>
+  <section class="faixa secao" aria-labelledby="titulo-limites">
+    <h2 id="titulo-limites">Até onde vale</h2>
+    <ul class="limites"><li>A base é simulada no esquema da Olist, com proporções calibradas pelo dataset real.</li><li>Roda no DuckDB. A troca para PostgreSQL pede ajuste na dimensão de datas.</li></ul>
+  </section>
+  <nav class="faixa vizinhos" aria-label="Outros projetos">
+    <a href="https://sql-analitico-ecommerce.vercel.app"><span>Anterior</span> SQL Analítico em E-commerce</a>
+    <a href="https://orquestracao-com-dagster.vercel.app"><span>Próximo</span> Orquestração com Dagster</a>
+  </nav>
 </main>
-<footer class="faixa rodape">
-  <p>Dados reais: ONS, Dados Abertos (CC BY); State of Data Brazil, Data Hackers e Bain &amp; Company (CC BY-NC-SA 4.0). Fontes tipográficas Atkinson Hyperlegible Next e IBM Plex Mono, licença SIL OFL 1.1.</p>
+<footer class="rodape">
+  <div class="faixa">
+    <p class="contato"><a href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a> <a href="https://github.com/CamilaRaimundo">GitHub</a></p>
+    <p>Esquema da Olist and André Sionek, Brazilian E-Commerce Public Dataset by Olist, Kaggle, CC BY-NC-SA 4.0.</p>
+    <p>Fontes tipográficas Atkinson Hyperlegible Next e IBM Plex Mono, licença SIL OFL 1.1.</p>
+  </div>
 </footer>
 </body>
 </html>

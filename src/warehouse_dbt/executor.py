@@ -17,8 +17,8 @@ from pathlib import Path
 from dbt.cli.main import dbtRunner
 
 _EMPACOTADO = Path(__file__).resolve().parent / "dbt_ecommerce"
-# No repositório do P4, o projeto dbt fica na raiz. Instalado como dependência
-# (o P9 orquestra este warehouse), o pacote leva uma cópia, porque a raiz do
+# No repositório do Analytics Engineering, o projeto dbt fica na raiz. Instalado como dependência
+# (a Orquestração com Dagster orquestra este warehouse), o pacote leva uma cópia, porque a raiz do
 # repositório não vem junto.
 PROJETO = (
     _EMPACOTADO if _EMPACOTADO.is_dir() else Path(__file__).resolve().parents[2] / "dbt_ecommerce"

@@ -1,4 +1,4 @@
-# Guia de estudo do P4
+# Guia de estudo do Analytics Engineering
 
 dbt é a ferramenta que mais cresceu nas vagas de dados dos últimos anos, e é
 o que separa "analista que escreve SQL" de "analista que mantém um

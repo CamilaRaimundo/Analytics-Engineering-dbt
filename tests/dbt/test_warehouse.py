@@ -1,6 +1,6 @@
-"""O warehouse construído sobre a base de teste do P3.
+"""O warehouse construído sobre a base de teste do SQL Analítico.
 
-A base tem oito pedidos com valores calculados à mão no P3. O P4 chega aos
+A base tem oito pedidos com valores calculados à mão no SQL Analítico. O Analytics Engineering chega aos
 mesmos números por outro caminho (dbt, camadas, JOIN depois de agregar), e
 os dois projetos precisam concordar.
 """

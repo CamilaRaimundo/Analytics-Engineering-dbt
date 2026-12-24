@@ -4,7 +4,7 @@
   "pedidos": 20000,
   "pessoas": 18847,
   "pessoas_recorrentes": 566,
-  "projeto": "p4-analytics-engineering-dbt",
+  "projeto": "Analytics-Engineering-dbt",
   "receita_mensal": [
     {
       "ano_mes": "2017-01",
